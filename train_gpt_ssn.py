@@ -328,6 +328,9 @@ LINK_LATENCY = 0.05
 simulating = WAN_MODE == "on"
 TARGET_LOSS = 3.276
 
+# forward timer state, kept off the stage object so no submission's stage bookkeeping can touch it
+fwd_timer = dict(in_val=False, events=[])   # in_val: set by the frozen val section. events: (in val, start, end) CUDA events since the last read
+
 class SimPipelineStage(PipelineStage):
     """Receiver-side link simulation, schedule-agnostic via the overridden _retrieve_recv_* methods. A message ending in a 1D float64 counts vector is a frame: the meter zeroes each payload past its count and bills only the counts (_billable), so under-declaring destroys the sender's own data. Each message carries an 8-byte sent_at stamp so the delay is billed from the sender's clock, letting compute and communication overlap on the receive side."""
 
@@ -336,6 +339,15 @@ class SimPipelineStage(PipelineStage):
         self.arrives_at = 0.0     # wall clock at which the last message on this rank's inbound wire lands
         self.sent_at = {}         # chunk key -> float64[1] CUDA buffer holding the sender's wall clock
         self.wire_bits = 0        # payload bits billed against this rank's inbound wire
+
+    def forward_maybe_with_nosync(self, *args, **kwargs):
+        """The stage's compute forward (after the receive, so never the link), timed for the training vs val forward check."""
+        start, end = torch.cuda.Event(enable_timing=True), torch.cuda.Event(enable_timing=True)
+        start.record()
+        out = super().forward_maybe_with_nosync(*args, **kwargs)
+        end.record()
+        fwd_timer["events"].append((fwd_timer["in_val"], start, end))
+        return out
 
     def _with_sent_at(self, ops, key=None):
         if simulating and ops:
@@ -625,6 +637,8 @@ for _ in range(num_trials):
     last_val_step = 0
     windows = []  # per-window step_avg of the timing run
     steady_found = False
+    fwd_windows = []  # per-window (training forward, val forward, val/training) of the timing run
+    fwd_steady_found = False
     dist.barrier()
     t0 = time.perf_counter()
     # ===== END FROZEN =====
@@ -638,6 +652,8 @@ for _ in range(num_trials):
             dist.barrier()
             time_since_last_val = time.perf_counter() - t0
             step_avg = time_since_last_val / (step - last_val_step) if step > 0 else float("nan")
+            train_steps_in_window = step - last_val_step
+            fwd_timer["in_val"] = True
             last_val_step = step
             training_time += time_since_last_val
             simulating = False  # clock is stopped: run val at full link speed
@@ -657,6 +673,22 @@ for _ in range(num_trials):
                     else:
                         schedule.eval()
             # ===== FROZEN: scoring + steady state — do not edit between these markers =====
+            # forward check: compute forward seconds per training step's worth of tokens, training window vs this val
+            # (val_tokens is val_tokens // batch_size training steps of tokens)
+            fwd_timer["in_val"] = False
+            for _, _, end in fwd_timer["events"]:
+                end.synchronize()
+            fwd_s = {v: sum(s.elapsed_time(e) for in_val, s, e in fwd_timer["events"] if in_val == v) / 1000 for v in (False, True)}
+            fwd_timer["events"] = []
+            if WAN_MODE == "on":
+                train_fwd = fwd_s[False] / max(train_steps_in_window, 1)
+                val_fwd = fwd_s[True] / (val_tokens // batch_size)
+                # each value is the max over ranks, and the ratio is the worst rank's own val/training
+                fwd = torch.tensor([train_fwd, val_fwd, val_fwd / train_fwd if train_fwd > 0 else 0.0],
+                                   dtype=torch.float64, device=device)
+                dist.all_reduce(fwd, op=dist.ReduceOp.MAX)  # every rank holds the same values
+                print0(f"step:{step} train_fwd:{1000*fwd[0].item():.2f}ms val_fwd:{1000*fwd[1].item():.2f}ms"
+                       + f" val/train:{fwd[2].item():.4f}")
             val_loss /= val_tokens
             dist.broadcast(val_loss, src=world_size - 1)  # loss materializes on the last rank
             print0(f"step:{step}/{train_steps} val_loss:{val_loss.item():.5f} train_time:{training_time:.3f}s"
@@ -672,7 +704,11 @@ for _ in range(num_trials):
                 windows.append(step_avg)
                 wire = torch.tensor([float(stage.wire_bits - wire_start)], dtype=torch.float64, device=device)
                 dist.all_reduce(wire)   # each rank counts only its own inbound wire
-                if len(windows) >= 3 and max(windows[-3:]) / min(windows[-3:]) - 1 < 0.01:
+                # rank 0 decides so every rank sets steady_found on the same step
+                stable = torch.tensor([int(len(windows) >= 3 and max(windows[-3:]) / min(windows[-3:]) - 1 < 0.01)],
+                                      dtype=torch.int32, device=device)
+                dist.broadcast(stable, src=0)
+                if stable.item():
                     steady = sorted(windows[-3:])[1]
                     T = train_steps * steady
                     bytes_per_token = wire.item() / 8 / (world_size - 1) / (batch_size * (step - val_step_freq))
@@ -680,6 +716,17 @@ for _ in range(num_trials):
                            + f" bytes_per_token:{bytes_per_token:.1f}")
                     print0(f"T = {train_steps} steps x {steady:.4f}s = {T:.1f}s", console=True)
                     steady_found = True
+            # forward check: steady once training and val forward each agree within 1% over the three latest
+            # windows (window 1 is compile and never counts). Val forward must be within 3% of training forward
+            if WAN_MODE == "on" and step > val_step_freq and not fwd_steady_found:
+                fwd_windows.append(fwd.tolist())
+                last3 = fwd_windows[-3:]
+                if len(last3) == 3 and all(max(w[i] for w in last3) / min(w[i] for w in last3) - 1 < 0.01 for i in (0, 1)):
+                    train_fwd_s, val_fwd_s, ratio = (sorted(w[i] for w in last3)[1] for i in range(3))
+                    verdict = "PASS" if ratio <= 1.03 else "FAIL"
+                    print0(f"FORWARD STEADY at step:{step} train_fwd:{1000*train_fwd_s:.2f}ms val_fwd:{1000*val_fwd_s:.2f}ms"
+                           + f" val/train:{ratio:.4f} {verdict} (val forward within 3% of training forward)", console=True)
+                    fwd_steady_found = True
             # a run timed to the end also prints its average step after window 1: T = q x this step_avg
             if WAN_MODE == "on" and step == train_steps:
                 full_avg = (training_time - time_start) / (step - val_step_freq)
@@ -688,8 +735,8 @@ for _ in range(num_trials):
                 bytes_per_token = wire.item() / 8 / (world_size - 1) / (batch_size * (step - val_step_freq))
                 print0(f"FULL at step:{step} step_avg:{1000*full_avg:.2f}ms bytes_per_token:{bytes_per_token:.1f}", console=True)
             # ===== END FROZEN =====
-            # The timing run stops at steady state. Delete this line to run WAN_MODE=on to the end.
-            if steady_found: break
+            # The timing run stops once the step and the forward check are both steady. Delete this line to run WAN_MODE=on to the end.
+            if steady_found and fwd_steady_found: break
             # ===== FROZEN: clock restart — do not edit between these markers =====
             # start the clock again
             simulating = WAN_MODE == "on"
