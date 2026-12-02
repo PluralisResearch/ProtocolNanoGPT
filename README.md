@@ -19,10 +19,10 @@ Live board with the record-progression plot: [pluralis.ai/protocol-nanogpt](http
 | 9 | [moderntalker](https://x.com/egor__petrov) | CatBoost | **2,649 s**<br>≈ 44m | 3.2751@3350<br>0.79 s/step<br>9 B/token | 2026-11-29 |
 | 10 | [LOG-POSTECH](https://x.com/sungbin_shin) | v6 | **2,729 s**<br>≈ 45m | 3.2747@3050<br>0.89 s/step<br>26 B/token | 2026-11-29 |
 | 11 | [Fable 5.2](https://x.com/fzmushko) | v0 | **2,935 s**<br>≈ 49m | 3.2712@2125<br>1.38 s/step<br>39 B/token | 2026-11-28 |
-| 12 | [Paul Janson](https://x.com/janson002) | MAPL v2.0.2 | **3,254 s**<br>≈ 54m | 3.2745@2350<br>1.38 s/step<br>39 B/token | 2026-11-28 |
+| 12 | [Paul Janson](https://x.com/janson002) | MAPL v2.0.2 | **3,254 s**<br>≈ 54m | 3.2745@2350<br>1.38 s/step<br>39 B/token | 2026-11-27 |
 | 13 | [test](https://x.com/Xingyu_9) | Test some tricks. | **3,289 s**<br>≈ 54m | 3.2586@2750<br>1.20 s/step<br>23 B/token | 2026-11-28 |
 | 14 | [LOG-POSTECH](https://x.com/sungbin_shin) | v5 | **3,329 s**<br>≈ 55m | 3.2755@3275<br>1.02 s/step<br>31 B/token | 2026-11-27 |
-| 15 | [Paul Janson](https://x.com/janson002) | MAPL v2.01 | **3,463 s**<br>≈ 58m | 3.2698@2500<br>1.39 s/step<br>39 B/token | 2026-11-25 |
+| 15 | [Paul Janson](https://x.com/janson002) | MAPL v2.01 | **3,463 s**<br>≈ 58m | 3.2698@2500<br>1.39 s/step<br>39 B/token | 2026-11-24 |
 | 16 | [Paul Janson](https://x.com/janson002) | MAPL v2 freeze | **4,987 s**<br>≈ 1h 23m | 3.2737@2475<br>2.02 s/step<br>68 B/token | 2026-11-23 |
 | 17 | [Kishore Nori](https://x.com/kishore_nori) | v3 | **5,160 s**<br>≈ 1h 26m | 3.2754@3150<br>1.64 s/step<br>45 B/token | 2026-11-28 |
 | 18 | [Paul Janson](https://x.com/janson002) | MAPLv2 | **5,550 s**<br>≈ 1h 32m | 3.2729@2375<br>2.34 s/step<br>70 B/token | 2026-11-22 |
