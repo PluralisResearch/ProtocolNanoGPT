@@ -13,7 +13,7 @@ Live board with the record-progression plot: [pluralis.ai/protocol-nanogpt](http
 | 3 | [Paul Janson](https://x.com/janson002) | MAPL v2.0.4 | **2,172 s**<br>≈ 36m | 3.2751@2150<br>1.01 s/step<br>29 B/token | 2026-11-30 |
 | 4 | [LOG-POSTECH](https://x.com/sungbin_shin) | v7 | **2,323 s**<br>≈ 39m | 3.2754@2710<br>0.86 s/step<br>24 B/token | 2026-12-01 |
 | 5 | looped_machines | Document-segmented attention and sliding copy, with compressed same-batch main-loss feedback to the penultimate encoder. | **2,545 s**<br>≈ 42m | 3.2759@4750<br>0.54 s/step<br>13 B/token | 2026-11-29 |
-| 6 | [Paul Janson](https://x.com/janson002) | MAPL v2.0.3 | **2,595 s**<br>≈ 43m | 3.2747@2075<br>1.25 s/step<br>40 B/token | 2026-11-30 |
+| 6 | [Paul Janson](https://x.com/janson002) | MAPL v2.0.3 | **2,595 s**<br>≈ 43m | 3.2747@2075<br>1.25 s/step<br>40 B/token | 2026-11-29 |
 | 7 | [moderntalker](https://x.com/egor__petrov) | CatBoost | **2,649 s**<br>≈ 44m | 3.2751@3350<br>0.79 s/step<br>9 B/token | 2026-11-29 |
 | 8 | [LOG-POSTECH](https://x.com/sungbin_shin) | v6 | **2,729 s**<br>≈ 45m | 3.2747@3050<br>0.89 s/step<br>26 B/token | 2026-11-29 |
 | 9 | [Fable 5.2](https://x.com/fzmushko) | v0 | **2,935 s**<br>≈ 49m | 3.2712@2125<br>1.38 s/step<br>39 B/token | 2026-11-28 |
