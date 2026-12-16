@@ -2,58 +2,7 @@
 
 Speedrunning Pipeline Parallel Training over Low-Bandwidth Links
 
-## Leaderboard
-
 Live board with the record-progression plot: [pluralis.ai/protocol-nanogpt](https://pluralis.ai/protocol-nanogpt/#leaderboard).
-
-| # | Author | Description | T | Evidence | Date |
-|---:|---|---|---|---|---:|
-| 1 | [Vaibhav Singh](https://x.com/VAIBHAV22155287) | v2 | **1,224 s**<br>≈ 20m | 3.2756@3600<br>0.34 s/step<br>11 B/token | 2026-12-01 |
-| 2 | [Paul Janson](https://x.com/janson002) | MAPL v2.1 | **1,657 s**<br>≈ 28m | 3.2743@1625<br>1.02 s/step<br>29 B/token | 2026-12-01 |
-| 3 | [moderntalker](https://x.com/egor__petrov) | TabM | **1,701 s**<br>≈ 28m | 3.2713@2000<br>0.85 s/step<br>10 B/token | 2026-12-01 |
-| 4 | [Vaibhav Singh](https://x.com/VAIBHAV22155287) | v1 | **1,993 s**<br>≈ 33m | 3.2745@4050<br>0.49 s/step<br>13 B/token | 2026-11-30 |
-| 5 | [Paul Janson](https://x.com/janson002) | MAPL v2.0.4 | **2,172 s**<br>≈ 36m | 3.2751@2150<br>1.01 s/step<br>29 B/token | 2026-11-30 |
-| 6 | [LOG-POSTECH](https://x.com/sungbin_shin) | v7 | **2,323 s**<br>≈ 39m | 3.2754@2710<br>0.86 s/step<br>24 B/token | 2026-12-01 |
-| 7 | looped_machines | Document-segmented attention and sliding copy, with compressed same-batch main-loss feedback to the penultimate encoder. | **2,545 s**<br>≈ 42m | 3.2759@4750<br>0.54 s/step<br>13 B/token | 2026-11-29 |
-| 8 | [Paul Janson](https://x.com/janson002) | MAPL v2.0.3 | **2,595 s**<br>≈ 43m | 3.2747@2075<br>1.25 s/step<br>40 B/token | 2026-11-29 |
-| 9 | [moderntalker](https://x.com/egor__petrov) | CatBoost | **2,649 s**<br>≈ 44m | 3.2751@3350<br>0.79 s/step<br>9 B/token | 2026-11-29 |
-| 10 | [LOG-POSTECH](https://x.com/sungbin_shin) | v6 | **2,729 s**<br>≈ 45m | 3.2747@3050<br>0.89 s/step<br>26 B/token | 2026-11-29 |
-| 11 | [Fable 5.2](https://x.com/fzmushko) | v0 | **2,935 s**<br>≈ 49m | 3.2712@2125<br>1.38 s/step<br>39 B/token | 2026-11-28 |
-| 12 | [Paul Janson](https://x.com/janson002) | MAPL v2.0.2 | **3,254 s**<br>≈ 54m | 3.2745@2350<br>1.38 s/step<br>39 B/token | 2026-11-27 |
-| 13 | [test](https://x.com/Xingyu_9) | Test some tricks. | **3,289 s**<br>≈ 54m | 3.2586@2750<br>1.20 s/step<br>23 B/token | 2026-11-28 |
-| 14 | [LOG-POSTECH](https://x.com/sungbin_shin) | v5 | **3,329 s**<br>≈ 55m | 3.2755@3275<br>1.02 s/step<br>31 B/token | 2026-11-27 |
-| 15 | [Paul Janson](https://x.com/janson002) | MAPL v2.01 | **3,463 s**<br>≈ 58m | 3.2698@2500<br>1.39 s/step<br>39 B/token | 2026-11-24 |
-| 16 | [Paul Janson](https://x.com/janson002) | MAPL v2 freeze | **4,987 s**<br>≈ 1h 23m | 3.2737@2475<br>2.02 s/step<br>68 B/token | 2026-11-23 |
-| 17 | [Kishore Nori](https://x.com/kishore_nori) | v3 | **5,160 s**<br>≈ 1h 26m | 3.2754@3150<br>1.64 s/step<br>45 B/token | 2026-11-28 |
-| 18 | [Paul Janson](https://x.com/janson002) | MAPLv2 | **5,550 s**<br>≈ 1h 32m | 3.2729@2375<br>2.34 s/step<br>70 B/token | 2026-11-22 |
-| 19 | [pusse](https://x.com/ryanpussadeniya) | Compressed pipeline communication with an asynchronous schedule. | **5,618 s**<br>≈ 1h 34m | 3.2759@2650<br>2.12 s/step<br>59 B/token | 2026-11-27 |
-| 20 | [LOG-POSTECH](https://x.com/sungbin_shin) | v4 | **5,962 s**<br>≈ 1h 39m | 3.2716@3125<br>1.91 s/step<br>60 B/token | 2026-11-16 |
-| 21 | [test](https://x.com/Xingyu_9) | Compressed pipeline communication with an overlapped schedule. | **5,986 s**<br>≈ 1h 40m | 3.2747@2625<br>2.28 s/step<br>57 B/token | 2026-10-17 |
-| 22 | [LOG-POSTECH](https://x.com/sungbin_shin) | v3 | **6,298 s**<br>≈ 1h 45m | 3.2760@3475<br>1.81 s/step<br>54 B/token | 2026-11-12 |
-| 23 | RNDTST | v0 | **7,426 s**<br>≈ 2h 3m | 3.2755@2500<br>2.97 s/step<br>66 B/token | 2026-11-25 |
-| 24 | [LOG-POSTECH](https://x.com/sungbin_shin) | v2 | **7,501 s**<br>≈ 2h 5m | 3.2744@3225<br>2.33 s/step<br>65 B/token | 2026-11-09 |
-| 25 | [vatsal](https://x.com/vatsalshah01) | w4_05: frozen MAPL with mixed boundary ranks and late-stage loops | **9,071 s**<br>≈ 2h 31m | 3.2759@2750<br>3.30 s/step<br>65 B/token | 2026-11-26 |
-| 26 | MM | Compression_v1 | **10,980 s**<br>≈ 3h 3m | 3.2760@7975<br>1.38 s/step<br>20 B/token | 2026-12-02 |
-| 27 | [Kishore Nori](https://x.com/kishore_nori) | v2 | **11,161 s**<br>≈ 3h 6m | 3.2755@6100<br>1.83 s/step<br>56 B/token | 2026-11-22 |
-| 28 | [Kishore Nori](https://x.com/kishore_nori) | Compressed subspace boundary with an overlapped async pipeline | **11,639 s**<br>≈ 3h 14m | 3.2757@6175<br>1.88 s/step<br>59 B/token | 2026-11-12 |
-| 29 | looped_machines | Async flush-free 1F1B, fixed orthonormal 32-dimensional boundary with per-stage token anchors and causal 4-bit codes in both directions. | **12,385 s**<br>≈ 3h 26m | 3.2755@9000<br>1.38 s/step<br>36 B/token | 2026-11-27 |
-| 30 | [ReopenAI](https://x.com/Re_openAI) | K128 quantized boundaries with an asynchronous pipeline | **12,444 s**<br>≈ 3h 27m | 3.2683@1750<br>7.11 s/step<br>132 B/token | 2026-11-26 |
-| 31 | random_sequence | v3 | **12,663 s**<br>≈ 3h 31m | 3.2750@4775<br>2.65 s/step<br>66 B/token | 2026-10-13 |
-| 32 | [LOG-POSTECH](https://x.com/sungbin_shin) | Additional compression with SSN | **13,903 s**<br>≈ 3h 52m | 3.2752@4600<br>3.02 s/step<br>123 B/token | 2026-10-30 |
-| 33 | Canal Pipeline | Rank-52 direct boundary outputs with F6/B4 quantization, shared-weight decoder repeats, and versioned 1F1B with deferred parameter gradients. | **14,074 s**<br>≈ 3h 55m | 3.2749@5100<br>2.76 s/step<br>71 B/token | 2026-12-01 |
-| 34 | random_sequence | Optimized pipeline-parallel training. | **17,785 s**<br>≈ 4h 56m | 3.2757@5750<br>3.09 s/step<br>87 B/token | 2026-10-08 |
-| 35 | [lusxvr](https://x.com/lusxvr) | v1 | **41,099 s**<br>≈ 11h 25m | 3.2758@7750<br>5.30 s/step<br>197 B/token | 2026-11-07 |
-| 36 | [ZHouyuhan](https://x.com/Dayuxiaoshui) | ReparamSSN K160 + continuous 1F1B (weight stashing, staleness<=1) + per-stage value embeddings + full-rank attn write + 2x shared-weight block loop; wire: 6-bit RTN fwd / 4-bit stochastic bwd, 207 B/token | **41,826 s**<br>≈ 11h 37m | 3.2742@7625<br>5.49 s/step<br>207 B/token | 2026-11-02 |
-| 37 | [Paul Janson](https://x.com/janson002) | mapl anchor 128, quantized | **72,443 s**<br>≈ 20h 7m | 3.2760@6825<br>10.61 s/step<br>253 B/token | 2026-10-05 |
-| 38 | random_sequence | SSN 8-bit forward coordinates, stochastic 4-bit backward coordinates | **84,813 s**<br>≈ 23h 34m | 3.2746@6150<br>13.79 s/step<br>396 B/token | 2026-10-04 |
-| 39 | [Dmitry Abulkanou](https://x.com/dabulkhanov_) | - | **87,976 s**<br>≈ 24h 26m | 3.2756@9275<br>9.49 s/step<br>246 B/token | 2026-10-30 |
-| 40 | [Dmitry Abulkanou](https://x.com/dabulkhanov_) | SSN K=160 with int8 forward / stochastic int4 backward coordinate quantization | **94,334 s**<br>≈ 26h 12m | 3.2759@9275<br>10.17 s/step<br>246 B/token | 2026-10-26 |
-| 41 | Niklas Hemken | ReparamSSN baseline with a lossless-in-practice int8 transport (0.7% / 0.9% relative error fwd/bwd), fewer and larger microbatches | **107,281 s**<br>≈ 29h 48m | 3.2756@9175<br>11.69 s/step<br>326 B/token | 2026-11-30 |
-| 42 | [ZHouyuhan](https://x.com/Dayuxiaoshui) | ReparamSSN K160 + int8 wire codec (per-token bf16 scale, RTN fwd / stochastic-rounding bwd), 16 microbatches | **112,620 s**<br>≈ 31h 17m | 3.2754@9150<br>12.31 s/step<br>326 B/token | 2026-11-01 |
-| 43 | ravit | 1123_v01 | **116,564 s**<br>≈ 32h 23m | 3.2743@3500<br>33.30 s/step<br>1,140 B/token | 2026-11-23 |
-| 44 | [Paul Janson](https://x.com/janson002) | MAPL anchor 64 baseline | **164,525 s**<br>≈ 45h 42m | 3.2758@8225<br>20.00 s/step<br>646 B/token | 2026-09-30 |
-| 45 | [Pluralis Research](https://pluralis.ai/) | ReparamSSN baseline | **181,487 s**<br>≈ 50h 25m | 3.2758@9125<br>19.89 s/step<br>644 B/token | 2026-09-18 |
-| 46 | [Pluralis Research](https://pluralis.ai/) | Vanilla NanoGPT 8-stage pipeline baseline | **293,889 s**<br>≈ 81h 38m | 3.2744@2925<br>100.47 s/step<br>4,096 B/token | 2026-09-17 |
 
 ![Eight GPUs connected across a world map by WAN links, simulated on a single 8 × H100 instance with 200 Mb/s bandwidth and 50 ms latency per stage boundary.](assets/protocol_nanogpt_2.png)
 
@@ -181,6 +130,135 @@ jq -n --arg tok "$TOKEN" \
 curl -sL "$ENDPOINT" -H 'Content-Type: application/json' --data-binary @entry.json
 # → {"ok":true,"id":"2026-09-03-071500-team-velocity","author":"Team Velocity"}
 ```
+
+## Leaderboard
+
+The final standings include 50 submissions and two Pluralis baselines.
+
+| # | Author | Entry | Rerun T | Evidence | Date |
+| ---: | --- | --- | ---: | --- | --- |
+| 1 | [Vaibhav Singh](https://x.com/VAIBHAV22155287) | [v4](records/2026-12-02-065228-vaibhav-singh) | **1,022.5 s** | 3.27588 @ 3,100<br>0.32985 s/step<br>9.2 B/token | Dec 2 |
+| 2 | [Vaibhav Singh](https://x.com/VAIBHAV22155287) | [v2](records/2026-12-01-044149-vaibhav-singh) | **1,223.8 s** | 3.27560 @ 3,600<br>0.33994 s/step<br>10.7 B/token | Nov 30 |
+| 3 | [Paul Janson](https://x.com/janson002) | [MAPL v2.1.1](records/2026-12-02-051723-paul-janson) | **1,234.8 s** | 3.27489 @ 2,375<br>0.51993 s/step<br>18.4 B/token | Dec 2 |
+| 4 | [Fable 5.2](https://x.com/fzmushko) | [submit_0](records/2026-12-02-125400-fable-5-2) | **1,495.2 s** | 3.27577 @ 2,500<br>0.59806 s/step<br>17.9 B/token | Dec 2 |
+| 5 | [Paul Janson](https://x.com/janson002) | [MAPL v2.1](records/2026-12-01-162943-paul-janson) | **1,657.1 s** | 3.27433 @ 1,625<br>1.01977 s/step<br>28.9 B/token | Dec 1 |
+| 6 | [moderntalker](https://x.com/egor__petrov) | [TabM](records/2026-12-01-043847-moderntalker) | **1,701.2 s** | 3.27128 @ 2,000<br>0.85061 s/step<br>10 B/token | Nov 30 |
+| 7 | [Vaibhav Singh](https://x.com/VAIBHAV22155287) | [v1](records/2026-11-30-044108-vaibhav-singh) | **1,992.7 s** | 3.27454 @ 4,050<br>0.49201 s/step<br>13.3 B/token | Nov 29 |
+| 8 | [Paul Janson](https://x.com/janson002) | [MAPL v2.0.4](records/2026-11-30-161547-paul-janson) | **2,172.0 s** | 3.27511 @ 2,150<br>1.01023 s/step<br>28.8 B/token | Nov 30 |
+| 9 | [LOG-POSTECH](https://x.com/sungbin_shin) | [v8](records/2026-12-02-070429-log-postech) | **2,248.1 s** | 3.27518 @ 2,625<br>0.85642 s/step<br>24.4 B/token | Dec 2 |
+| 10 | [LOG-POSTECH](https://x.com/sungbin_shin) | [v7](records/2026-12-01-043428-log-postech) | **2,322.8 s** | 3.27543 @ 2,710<br>0.85711 s/step<br>24.4 B/token | Nov 30 |
+| 11 | [lusxvr](https://x.com/lusxvr) | [v1](records/2026-12-02-220446-lusxvr) | **2,505.8 s** | 3.27125 @ 2,625<br>0.95460 s/step<br>24.3 B/token | Dec 2 |
+| 12 | looped_machines | [Sliding copy](records/2026-11-29-204752-looped-machines) | **2,545.1 s** | 3.27586 @ 4,750<br>0.53582 s/step<br>13.4 B/token | Nov 29 |
+| 13 | [Paul Janson](https://x.com/janson002) | [MAPL v2.0.3](records/2026-11-29-161348-paul-janson) | **2,594.7 s** | 3.27471 @ 2,075<br>1.25047 s/step<br>39.7 B/token | Nov 29 |
+| 14 | [moderntalker](https://x.com/egor__petrov) | [CatBoost](records/2026-11-30-043637-moderntalker) | **2,649.0 s** | 3.27514 @ 3,350<br>0.79076 s/step<br>9.3 B/token | Nov 29 |
+| 15 | [LOG-POSTECH](https://x.com/sungbin_shin) | [v6](records/2026-11-29-034646-log-postech) | **2,728.9 s** | 3.27471 @ 3,050<br>0.89473 s/step<br>25.9 B/token | Nov 28 |
+| 16 | [Fable 5.2](https://x.com/fzmushko) | [v0](records/2026-11-28-082007-fable-5-2) | **2,935.4 s** | 3.27119 @ 2,125<br>1.38136 s/step<br>38.5 B/token | Nov 28 |
+| 17 | [Paul Janson](https://x.com/janson002) | [MAPL v2.0.2](records/2026-11-27-233544-paul-janson) | **3,254.2 s** | 3.27454 @ 2,350<br>1.38478 s/step<br>39.2 B/token | Nov 27 |
+| 18 | [test](https://x.com/Xingyu_9) | [Entropy-coded SSN](records/2026-11-28-144949-test) | **3,289.0 s** | 3.25855 @ 2,750<br>1.19599 s/step<br>22.5 B/token | Nov 28 |
+| 19 | [LOG-POSTECH](https://x.com/sungbin_shin) | [v5](records/2026-11-27-095800-log-postech) | **3,329.4 s** | 3.27545 @ 3,275<br>1.01661 s/step<br>30.5 B/token | Nov 27 |
+| 20 | [Paul Janson](https://x.com/janson002) | [MAPL v2.01](records/2026-11-24-180234-paul-janson) | **3,462.9 s** | 3.26979 @ 2,500<br>1.38515 s/step<br>39.2 B/token | Nov 24 |
+| 21 | [Paul Janson](https://x.com/janson002) | [MAPL v2 freeze](records/2026-11-23-024524-paul-janson) | **4,987.3 s** | 3.27365 @ 2,475<br>2.01507 s/step<br>67.7 B/token | Nov 22 |
+| 22 | [Kishore Nori](https://x.com/kishore_nori) | [v3](records/2026-11-28-025230-kishore-nori) | **5,160.3 s** | 3.27541 @ 3,150<br>1.63818 s/step<br>45 B/token | Nov 27 |
+| 23 | [Paul Janson](https://x.com/janson002) | [MAPL v2](records/2026-11-22-023918-paul-janson) | **5,549.9 s** | 3.27286 @ 2,375<br>2.33679 s/step<br>70.2 B/token | Nov 21 |
+| 24 | [pusse](https://x.com/ryanpussadeniya) | [Async pipeline](records/2026-11-27-102641-pusse) | **5,618.2 s** | 3.27585 @ 2,650<br>2.12007 s/step<br>59.4 B/token | Nov 27 |
+| 25 | [LOG-POSTECH](https://x.com/sungbin_shin) | [v4](records/2026-11-16-061320-log-postech) | **5,961.6 s** | 3.27159 @ 3,125<br>1.90770 s/step<br>59.9 B/token | Nov 15 |
+| 26 | [test](https://x.com/Xingyu_9) | [Overlapped pipeline](records/2026-10-17-191953-test) | **5,985.6 s** | 3.27467 @ 2,625<br>2.28024 s/step<br>56.9 B/token | Oct 17 |
+| 27 | [LOG-POSTECH](https://x.com/sungbin_shin) | [v3](records/2026-11-12-105237-log-postech) | **6,297.6 s** | 3.27598 @ 3,475<br>1.81225 s/step<br>54.4 B/token | Nov 12 |
+| 28 | RNDTST | [v0](records/2026-11-25-055237-rndtst) | **7,425.9 s** | 3.27547 @ 2,500<br>2.97038 s/step<br>66 B/token | Nov 24 |
+| 29 | [LOG-POSTECH](https://x.com/sungbin_shin) | [v2](records/2026-11-09-045030-log-postech) | **7,501.3 s** | 3.27437 @ 3,225<br>2.32599 s/step<br>65.4 B/token | Nov 8 |
+| 30 | [vatsal](https://x.com/vatsalshah01) | [w4_05 MAPL](records/2026-11-26-055336-vatsal) | **9,071.1 s** | 3.27592 @ 2,750<br>3.29858 s/step<br>65.4 B/token | Nov 25 |
+| 31 | MM | [Compression v1](records/2026-12-02-014539-mm) | **10,979.5 s** | 3.27599 @ 7,975<br>1.37674 s/step<br>20 B/token | Dec 1 |
+| 32 | [Kishore Nori](https://x.com/kishore_nori) | [v2](records/2026-11-22-113513-kishore-nori) | **11,161.2 s** | 3.27551 @ 6,100<br>1.82970 s/step<br>55.6 B/token | Nov 22 |
+| 33 | [Kishore Nori](https://x.com/kishore_nori) | [Async subspace pipeline](records/2026-11-12-045552-kishore-nori) | **11,639.2 s** | 3.27572 @ 6,175<br>1.88489 s/step<br>59.3 B/token | Nov 11 |
+| 34 | looped_machines | [Async pipeline with token anchors](records/2026-11-27-211205-looped-machines) | **12,384.9 s** | 3.27548 @ 9,000<br>1.37610 s/step<br>36.4 B/token | Nov 27 |
+| 35 | [ReopenAI](https://x.com/Re_openAI) | [K128 async pipeline](records/2026-11-26-162409-reopenai) | **12,444.1 s** | 3.26832 @ 1,750<br>7.11094 s/step<br>132 B/token | Nov 26 |
+| 36 | random_sequence | [v3](records/2026-10-13-081643-vatsal) | **12,663.3 s** | 3.27497 @ 4,775<br>2.65201 s/step<br>66.4 B/token | Oct 13 |
+| 37 | [LOG-POSTECH](https://x.com/sungbin_shin) | [Additional compression with SSN](records/2026-10-30-040428-log-postech) | **13,902.7 s** | 3.27523 @ 4,600<br>3.02233 s/step<br>122.9 B/token | Oct 29 |
+| 38 | Canal Pipeline | [Rank-52 pipeline](records/2026-12-01-233459-canal-pipeline) | **14,074.4 s** | 3.27491 @ 5,100<br>2.75968 s/step<br>71 B/token | Dec 1 |
+| 39 | random_sequence | [Pipeline optimization](records/2026-10-08-050050-vatsal) | **17,784.5 s** | 3.27570 @ 5,750<br>3.09295 s/step<br>86.5 B/token | Oct 7 |
+| 40 | [lusxvr](https://x.com/lusxvr) | [v1](records/2026-11-07-115638-lusxvr) | **41,099.0 s** | 3.27583 @ 7,750<br>5.30310 s/step<br>197 B/token | Nov 7 |
+| 41 | [ZHouyuhan](https://x.com/Dayuxiaoshui) | [ReparamSSN 1F1B](records/2026-11-02-025902-zhouyuhan) | **41,826.1 s** | 3.27418 @ 7,625<br>5.48539 s/step<br>207.2 B/token | Nov 1 |
+| 42 | vatsal | [Compressed pipeline v2](records/2026-10-07-045530-vatsal) | **47,751.2 s** | 3.27540 @ 5,175<br>9.22729 s/step<br>332 B/token | Oct 6 |
+| 43 | [Paul Janson](https://x.com/janson002) | [Quantized MAPL 128](records/2026-10-05-105304-paul-janson) | **72,442.5 s** | 3.27598 @ 6,825<br>10.61429 s/step<br>253.2 B/token | Oct 5 |
+| 44 | random_sequence | [SSN 8-bit / 4-bit](records/2026-10-04-231534-vatsal) | **84,813.2 s** | 3.27465 @ 6,150<br>13.79076 s/step<br>396 B/token | Oct 4 |
+| 45 | [Dmitry Abulkanou](https://x.com/dabulkhanov_) | [SSN](records/2026-10-30-093153-dmitry-abulkanou) | **87,975.6 s** | 3.27557 @ 9,275<br>9.48524 s/step<br>246 B/token | Oct 30 |
+| 46 | [Dmitry Abulkanou](https://x.com/dabulkhanov_) | [SSN K160](records/2026-10-26-171724-dmitry-abulkanou) | **94,334.4 s** | 3.27590 @ 9,275<br>10.17083 s/step<br>246 B/token | Oct 26 |
+| 47 | Niklas Hemken | [ReparamSSN int8](records/2026-11-30-151942-niklas-hemken) | **107,280.8 s** | 3.27564 @ 9,175<br>11.69273 s/step<br>326 B/token | Nov 30 |
+| 48 | [ZHouyuhan](https://x.com/Dayuxiaoshui) | [ReparamSSN K160](records/2026-11-01-024322-zhouyuhan) | **112,619.9 s** | 3.27540 @ 9,150<br>12.30819 s/step<br>326 B/token | Oct 31 |
+| 49 | ravit | [1123_v01](records/2026-11-23-152755-ravit) | **116,564.0 s** | 3.27425 @ 3,500<br>33.30400 s/step<br>1140 B/token | Nov 23 |
+| 50 | [Paul Janson](https://x.com/janson002) | [MAPL anchor 64](records/2026-09-30-161520-paul-janson) | **164,524.7 s** | 3.27583 @ 8,225<br>20.00300 s/step<br>646.4 B/token | Sep 30 |
+| 51 | [Pluralis Research](https://pluralis.ai/) | [ReparamSSN](records/20260918_reparamssn_baseline) | **181,487.1 s** | 3.27582 @ 9,125<br>19.88900 s/step<br>644 B/token | Sep 18 |
+| 52 | [Pluralis Research](https://pluralis.ai/) | [Vanilla NanoGPT](records/20260917_vanilla_baseline) | **293,889.4 s** | 3.27443 @ 2,925<br>100.47500 s/step<br>4096 B/token | Sep 17 |
+
+### All submissions
+
+| # | Author | Entry | Reported T | Date | Reason |
+| ---: | --- | --- | ---: | --- | --- |
+| 1 | test | [Suffix index](records/2026-12-02-075408-test) | 373.8 s | Dec 2 | Non-trainable state cap: suffix index over 103 training shards |
+| 2 | Fable 5.2 | [submit_3](records/2026-12-02-125403-fable-5-2) | 670.7 s | Dec 2 | Non-trainable state cap: n-gram tables and suffix index |
+| 3 | Fable 5.2 | [submit_2](records/2026-12-02-125402-fable-5-2) | 925.0 s | Dec 2 | Non-trainable state cap: n-gram tables and suffix index |
+| 4 | [Vaibhav Singh](https://x.com/VAIBHAV22155287) | [v4](records/2026-12-02-065228-vaibhav-singh) | 1,007.9 s | Dec 2 | ✅ |
+| 5 | moderntalker | [TabPack](records/2026-12-02-044856-moderntalker) | 1,020.9 s | Dec 2 | Non-trainable state cap: 32.75 GB of prediction tables |
+| 6 | test | [N-gram tables](records/2026-12-02-074046-test) | 1,161.0 s | Dec 1 | Non-trainable state cap: 232 GiB of prediction tables |
+| 7 | [Paul Janson](https://x.com/janson002) | [MAPL v2.1.1](records/2026-12-02-051723-paul-janson) | 1,166.7 s | Dec 2 | ✅ |
+| 8 | [Vaibhav Singh](https://x.com/VAIBHAV22155287) | [v2](records/2026-12-01-044149-vaibhav-singh) | 1,197.4 s | Nov 30 | ✅ |
+| 9 | Vaibhav Singh | [v3](records/2026-12-02-060711-vaibhav-singh) | 1,214.0 s | Dec 1 |  |
+| 10 | Fable 5.2 | [submit_1](records/2026-12-02-125401-fable-5-2) | 1,376.4 s | Dec 2 | Non-trainable state cap: 4.30 GB of n-gram tables |
+| 11 | [Fable 5.2](https://x.com/fzmushko) | [submit_0](records/2026-12-02-125400-fable-5-2) | 1,433.4 s | Dec 2 | ✅ |
+| 12 | Fable 5.2 | [v4.2](records/2026-12-02-071636-fable-5-2) | 1,510.7 s | Dec 1 | Non-trainable state cap: 4.30 GB of n-gram tables |
+| 13 | [Paul Janson](https://x.com/janson002) | [MAPL v2.1](records/2026-12-01-162943-paul-janson) | 1,613.2 s | Dec 1 | ✅ |
+| 14 | [moderntalker](https://x.com/egor__petrov) | [TabM](records/2026-12-01-043847-moderntalker) | 1,716.1 s | Nov 30 | ✅ |
+| 15 | [Vaibhav Singh](https://x.com/VAIBHAV22155287) | [v1](records/2026-11-30-044108-vaibhav-singh) | 1,920.1 s | Nov 29 | ✅ |
+| 16 | [Paul Janson](https://x.com/janson002) | [MAPL v2.0.4](records/2026-11-30-161547-paul-janson) | 2,121.8 s | Nov 30 | ✅ |
+| 17 | [LOG-POSTECH](https://x.com/sungbin_shin) | [v8](records/2026-12-02-070429-log-postech) | 2,248.1 s | Dec 2 | ✅ |
+| 18 | [LOG-POSTECH](https://x.com/sungbin_shin) | [v7](records/2026-12-01-043428-log-postech) | 2,318.4 s | Nov 30 | ✅ |
+| 19 | [moderntalker](https://x.com/egor__petrov) | [CatBoost](records/2026-11-30-043637-moderntalker) | 2,464.8 s | Nov 29 | ✅ |
+| 20 | [lusxvr](https://x.com/lusxvr) | [v1](records/2026-12-02-220446-lusxvr) | 2,505.8 s | Dec 2 | ✅ |
+| 21 | looped_machines | [Sliding copy](records/2026-11-29-204752-looped-machines) | 2,543.4 s | Nov 29 | ✅ |
+| 22 | [Paul Janson](https://x.com/janson002) | [MAPL v2.0.3](records/2026-11-29-161348-paul-janson) | 2,625.4 s | Nov 29 | ✅ |
+| 23 | [LOG-POSTECH](https://x.com/sungbin_shin) | [v6](records/2026-11-29-034646-log-postech) | 2,700.2 s | Nov 28 | ✅ |
+| 24 | [Fable 5.2](https://x.com/fzmushko) | [v0](records/2026-11-28-082007-fable-5-2) | 2,912.2 s | Nov 28 | ✅ |
+| 25 | [test](https://x.com/Xingyu_9) | [Entropy-coded SSN](records/2026-11-28-144949-test) | 3,150.7 s | Nov 28 | ✅ |
+| 26 | [Paul Janson](https://x.com/janson002) | [MAPL v2.0.2](records/2026-11-27-233544-paul-janson) | 3,218.3 s | Nov 27 | ✅ |
+| 27 | [LOG-POSTECH](https://x.com/sungbin_shin) | [v5](records/2026-11-27-095800-log-postech) | 3,301.2 s | Nov 27 | ✅ |
+| 28 | [Paul Janson](https://x.com/janson002) | [MAPL v2.01](records/2026-11-24-180234-paul-janson) | 3,461.3 s | Nov 24 | ✅ |
+| 29 | LOG-POSTECH | [v5 (Nov 17)](records/2026-11-17-102511-log-postech) | 4,883.7 s | Nov 17 | Body parameter cap: per-stage split outside 5–25% |
+| 30 | [Paul Janson](https://x.com/janson002) | [MAPL v2 freeze](records/2026-11-23-024524-paul-janson) | 5,024.0 s | Nov 22 | ✅ |
+| 31 | [Kishore Nori](https://x.com/kishore_nori) | [v3](records/2026-11-28-025230-kishore-nori) | 5,208.8 s | Nov 27 | ✅ |
+| 32 | [pusse](https://x.com/ryanpussadeniya) | [Async pipeline](records/2026-11-27-102641-pusse) | 5,560.4 s | Nov 27 | ✅ |
+| 33 | [Paul Janson](https://x.com/janson002) | [MAPL v2](records/2026-11-22-023918-paul-janson) | 5,765.6 s | Nov 21 | ✅ |
+| 34 | [LOG-POSTECH](https://x.com/sungbin_shin) | [v4](records/2026-11-16-061320-log-postech) | 5,973.2 s | Nov 15 | ✅ |
+| 35 | [test](https://x.com/Xingyu_9) | [Overlapped pipeline](records/2026-10-17-191953-test) | 5,994.5 s | Oct 17 | ✅ |
+| 36 | [LOG-POSTECH](https://x.com/sungbin_shin) | [v3](records/2026-11-12-105237-log-postech) | 6,007.5 s | Nov 12 | ✅ |
+| 37 | sailboat of theseus | [Token relay v1](records/2026-11-07-201239-sailboat-of-theseus) | 6,185.0 s | Nov 7 | Body parameter cap: seven stages have no body weights |
+| 38 | RNDTST | [v0](records/2026-11-25-055237-rndtst) | 7,426.0 s | Nov 24 | ✅ |
+| 39 | [LOG-POSTECH](https://x.com/sungbin_shin) | [v2](records/2026-11-09-045030-log-postech) | 7,587.2 s | Nov 8 | ✅ |
+| 40 | Kartik Vashishta | [Sharded embeddings](records/2026-11-04-052913-kartik-vashishta) | 7,594.5 s | Nov 3 | Body parameter cap: all transformer blocks on the last GPU |
+| 41 | sailboat of theseus | [Narrow pipeline v1](records/2026-11-18-053033-sailboat-of-theseus) | 8,093.7 s | Nov 17 | Body parameter cap: first seven stages below 5% each. Missing scheduler module |
+| 42 | [vatsal](https://x.com/vatsalshah01) | [w4_05 MAPL](records/2026-11-26-055336-vatsal) | 9,071.1 s | Nov 25 | ✅ |
+| 43 | MM | [Compression v1](records/2026-12-02-014539-mm) | 10,979.5 s | Dec 1 | ✅ |
+| 44 | [Kishore Nori](https://x.com/kishore_nori) | [v2](records/2026-11-22-113513-kishore-nori) | 11,161.2 s | Nov 22 | ✅ |
+| 45 | [Kishore Nori](https://x.com/kishore_nori) | [Async subspace pipeline](records/2026-11-12-045552-kishore-nori) | 11,648.3 s | Nov 11 | ✅ |
+| 46 | looped_machines | [Async pipeline with token anchors](records/2026-11-27-211205-looped-machines) | 12,385.0 s | Nov 27 | ✅ |
+| 47 | [ReopenAI](https://x.com/Re_openAI) | [K128 async pipeline](records/2026-11-26-162409-reopenai) | 12,444.1 s | Nov 26 | ✅ |
+| 48 | ReopenAI | [Final](records/2026-12-02-075827-reopenai) | 12,754.7 s | Dec 2 | Inconsistent run lengths in the loss and timing logs |
+| 49 | [LOG-POSTECH](https://x.com/sungbin_shin) | [Additional compression with SSN](records/2026-10-30-040428-log-postech) | 13,826.9 s | Oct 29 | ✅ |
+| 50 | random_sequence | [v3](records/2026-10-13-081643-vatsal) | 13,986.3 s | Oct 13 | ✅ |
+| 51 | Canal Pipeline | [Rank-52 pipeline](records/2026-12-01-233459-canal-pipeline) | 14,074.4 s | Dec 1 | ✅ |
+| 52 | ReopenAI | [v0](records/2026-12-01-073608-reopenai) | 17,415.8 s | Nov 30 | Submitted code differs from both logged runs |
+| 53 | random_sequence | [Pipeline optimization](records/2026-10-08-050050-vatsal) | 17,914.2 s | Oct 7 | ✅ |
+| 54 | [lusxvr](https://x.com/lusxvr) | [v1](records/2026-11-07-115638-lusxvr) | 41,099.0 s | Nov 7 | ✅ |
+| 55 | [ZHouyuhan](https://x.com/Dayuxiaoshui) | [ReparamSSN 1F1B](records/2026-11-02-025902-zhouyuhan) | 44,718.3 s | Nov 1 | ✅ |
+| 56 | vatsal | [Compressed pipeline v2](records/2026-10-07-045530-vatsal) | 47,751.2 s | Oct 6 | ✅ |
+| 57 | [Paul Janson](https://x.com/janson002) | [Quantized MAPL 128](records/2026-10-05-105304-paul-janson) | 72,634.2 s | Oct 5 | ✅ |
+| 58 | random_sequence | [SSN 8-bit / 4-bit](records/2026-10-04-231534-vatsal) | 85,325.3 s | Oct 4 | ✅ |
+| 59 | [Dmitry Abulkanou](https://x.com/dabulkhanov_) | [SSN](records/2026-10-30-093153-dmitry-abulkanou) | 87,975.6 s | Oct 30 | ✅ |
+| 60 | [Dmitry Abulkanou](https://x.com/dabulkhanov_) | [SSN K160](records/2026-10-26-171724-dmitry-abulkanou) | 94,334.4 s | Oct 26 | ✅ |
+| 61 | Niklas Hemken | [ReparamSSN int8](records/2026-11-30-151942-niklas-hemken) | 107,280.8 s | Nov 30 | ✅ |
+| 62 | [ZHouyuhan](https://x.com/Dayuxiaoshui) | [ReparamSSN K160](records/2026-11-01-024322-zhouyuhan) | 112,619.9 s | Oct 31 | ✅ |
+| 63 | ravit | [1123_v01](records/2026-11-23-152755-ravit) | 116,564.0 s | Nov 23 | ✅ |
+| 64 | [Paul Janson](https://x.com/janson002) | [MAPL anchor 64](records/2026-09-30-161520-paul-janson) | 163,822.3 s | Sep 30 | ✅ |
+| — | weixi lin | [SSN K2 transport](records/2026-11-01-052141-weixi-lin) | — | Oct 31 | Missing loss and WAN timing runs |
 
 ## Citation, Acknowledgment, & Terms
 
