@@ -192,6 +192,8 @@ The final standings include 50 submissions and two Pluralis baselines.
 
 ### All submissions
 
+We thank everyone who participated in the competition. We are releasing all submissions so that the community can learn from, experiment with, and build upon the ideas contributed by every participant.
+
 | # | Author | Entry | Reported T | Date | Reason |
 | ---: | --- | --- | ---: | --- | --- |
 | 1 | test | [Suffix index](records/2026-12-02-075408-test) | 373.8 s | Dec 2 | Non-trainable state cap: suffix index over 103 training shards |
